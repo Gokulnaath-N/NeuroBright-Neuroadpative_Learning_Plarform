@@ -18,7 +18,7 @@
 
 ---
 
-**NeuroBright** is the world's first open-source, real-time Brain-Computer Interface (BCI) powered adaptive learning platform. It reads your EEG brain signals from an Arduino-based sensor, classifies your live cognitive state using a custom-trained EEGNet deep learning model, and automatically adjusts your course content, difficulty, and engagement strategy — all in under **500ms**. It combines cutting-edge neuroscience, PyTorch signal processing, and a stunning React/Three.js frontend to create an education system that literally thinks *with* you.
+**NeuroBright** is the world's first real-time Brain-Computer Interface (BCI) powered adaptive learning platform. It reads your EEG brain signals from an Arduino-based sensor, classifies your live cognitive state using a custom-trained EEGNet deep learning model, and automatically adjusts your course content, difficulty, and engagement strategy — all in under **500ms**. It combines cutting-edge neuroscience, PyTorch signal processing, and a stunning React/Three.js frontend to create an education system that literally thinks *with* you.
 
 <img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/497ac8fd-cdd7-4775-b9c9-d243966c0105" />
 
