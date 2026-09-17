@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧠 NeuroBright
+# NeuroBright
 
 ### Neuroadaptive Learning Platform — Real-Time BCI-Driven Personalized Education
 
@@ -20,32 +20,34 @@
 
 **NeuroBright** is the world's first open-source, real-time Brain-Computer Interface (BCI) powered adaptive learning platform. It reads your EEG brain signals from an Arduino-based sensor, classifies your live cognitive state using a custom-trained EEGNet deep learning model, and automatically adjusts your course content, difficulty, and engagement strategy — all in under **500ms**. It combines cutting-edge neuroscience, PyTorch signal processing, and a stunning React/Three.js frontend to create an education system that literally thinks *with* you.
 
+<img width="1672" height="941" alt="image" src="https://github.com/user-attachments/assets/497ac8fd-cdd7-4775-b9c9-d243966c0105" />
+
 </div>
 
 ---
 
-## 📖 Table of Contents
+## Table of Contents
 
-- [✨ Key Capabilities](#-key-capabilities)
-- [🏗 System Architecture](#-system-architecture)
-- [🧬 Signal Pipeline and Model Architecture](#-signal-pipeline-and-model-architecture)
-- [🔄 Cognitive State Machine](#-cognitive-state-machine)
-- [📊 Feature Comparison Matrix](#-feature-comparison-matrix)
-- [🔧 Hardware Requirements](#-hardware-requirements)
-- [📁 Project Structure](#-project-structure)
-- [🚀 Installation and Quickstart](#-installation-and-quickstart)
-- [🌐 API Reference](#-api-reference)
-- [⚡ WebSocket Protocol](#-websocket-protocol)
-- [🔐 Configuration and Environment Variables](#-configuration-and-environment-variables)
-- [📈 Benchmarks and Performance](#-benchmarks-and-performance)
-- [🗺 Roadmap](#-roadmap)
-- [🤝 Contributing](#-contributing)
-- [👤 Author](#-author)
-- [📄 License](#-license)
+- [Key Capabilities](#-key-capabilities)
+- [System Architecture](#-system-architecture)
+- [Signal Pipeline and Model Architecture](#-signal-pipeline-and-model-architecture)
+- [Cognitive State Machine](#-cognitive-state-machine)
+- [Feature Comparison Matrix](#-feature-comparison-matrix)
+- [Hardware Requirements](#-hardware-requirements)
+- [Project Structure](#-project-structure)
+- [Installation and Quickstart](#-installation-and-quickstart)
+- [API Reference](#-api-reference)
+- [WebSocket Protocol](#-websocket-protocol)
+- [Configuration and Environment Variables](#-configuration-and-environment-variables)
+- [Benchmarks and Performance](#-benchmarks-and-performance)
+- [Roadmap](#-roadmap)
+- [Contributing](#-contributing)
+- [Author](#-author)
+- [License](#-license)
 
 ---
 
-## ✨ Key Capabilities
+## Key Capabilities
 
 | | Feature | Description |
 |---|---|---|
@@ -62,7 +64,7 @@
 
 ---
 
-## 🏗 System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
