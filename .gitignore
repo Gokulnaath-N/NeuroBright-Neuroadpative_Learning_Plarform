@@ -1,0 +1,128 @@
+# ==========================================
+# NeuroBright - Comprehensive Git Ignore
+# ==========================================
+
+# ------------------------------------------
+# 1. Environment & Sensitive Credentials
+# ------------------------------------------
+.env
+.env.*
+*.env
+*.local
+**/.env
+**/.env.*
+**/*.local
+# Whitelist example config files
+!.env.example
+!**/.env.example
+
+# ------------------------------------------
+# 2. Node.js & Frontend
+# ------------------------------------------
+node_modules/
+**/node_modules/
+dist/
+dist-ssr/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ------------------------------------------
+# 3. Machine Learning Models & Weights
+# ------------------------------------------
+models/saved/*
+**/models/saved/*
+!**/models/saved/.gitkeep
+checkpoints/
+**/checkpoints/
+*.pth
+*.pt
+*.onnx
+*.h5
+*.hdf5
+*.ckpt
+*.pkl
+*.pickle
+*.joblib
+*.bin
+*.tflite
+
+# ------------------------------------------
+# 4. Datasets & Raw / Processed EEG Recordings
+# ------------------------------------------
+data/raw/*
+data/processed/*
+data/external/*
+**/data/raw/*
+**/data/processed/*
+**/data/external/*
+!**/data/**/.gitkeep
+*.npy
+*.npz
+*.parquet
+
+# ------------------------------------------
+# 5. Python Virtual Environments & Caches
+# ------------------------------------------
+neurobright_env/
+venv/
+**/venv/
+.venv/
+env/
+ENV/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ------------------------------------------
+# 6. Jupyter Notebooks
+# ------------------------------------------
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# ------------------------------------------
+# 7. Logs & Temporary Output Files
+# ------------------------------------------
+logs/*
+**/logs/*
+!**/logs/.gitkeep
+*.log
+*-err.txt
+*-out.txt
+*-out2.txt
+debug-api-err.txt
+models_output.*
+models_list*
+final_models.json
+
+# ------------------------------------------
+# 8. IDE & Operating System Artifacts
+# ------------------------------------------
+.vscode/
+**/.vscode/
+.idea/
+**/.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
