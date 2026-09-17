@@ -1,0 +1,87 @@
+hardware:
+  port: "COM5"          # ← YOUR actual COM port number
+  baud_rate: 230400     # ← Must match firmware (was 115200, now 230400)
+  sample_rate: 500      # ← Must match firmware (was 256, now 500)
+  n_channels: 3         # ← We only use first 3 of 6
+  channel_names: ["Fp1", "Fp2", "A1"]
+  adc_resolution: 14
+  adc_reference_voltage: 3.3
+
+signal:
+  bandpass_low: 1.0
+  bandpass_high: 45.0
+  notch_freq: 50.0
+  notch_quality: 30
+  filter_order: 4
+  artifact_threshold_uv: 80.0
+  flatline_threshold: 0.5
+
+windowing:
+  window_seconds: 2.0
+  window_samples: 1000    # ← 2 seconds × 500Hz = 1000 (was 512)
+  step_seconds: 0.5
+  step_samples: 250   
+
+bands:
+  delta: [1, 4]
+  theta: [4, 8]
+  alpha: [8, 12]
+  beta: [13, 30]
+  gamma: [30, 45]
+
+model:
+  architecture: "EEGNet"
+  n_classes: 3
+  n_channels: 3
+  n_samples: 1000  
+  F1: 8
+  D: 2
+  F2: 16
+  dropout: 0.5
+  class_names: ["focused", "drowsy", "stressed"]
+
+training:
+  epochs: 25
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  patience: 20
+  val_split: 0.2
+  random_seed: 42
+
+optuna:
+  n_trials: 100
+  direction: "maximize"
+  metric: "val_accuracy"
+
+recording:
+  states:
+    focused:
+      label: 0
+      duration_seconds: 420
+      instruction: "Solve math problems continuously. Stay engaged."
+      task_examples: ["847 x 23", "1293 / 17", "Square root of 529"]
+    drowsy:
+      label: 1
+      duration_seconds: 420
+      instruction: "Sit still. Breathe slowly. Let eyes go heavy."
+      task_examples: ["No task. Just relax completely."]
+    stressed:
+      label: 2
+      duration_seconds: 420
+      instruction: "Type as many words as possible. Timer is running."
+      task_examples: ["Fast typing test with visible countdown"]
+  baseline_seconds: 30
+  buffer_seconds: 3
+
+paths:
+  raw_data: "data/raw/"
+  processed_data: "data/processed/"
+  saved_models: "models/saved/"
+  logs: "logs/"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/neurobright.log"
