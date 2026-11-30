@@ -48,6 +48,16 @@ checkpoints/
 *.joblib
 *.bin
 *.tflite
+*.gguf
+*.safetensors
+models/hf_cache/
+**/models/hf_cache/
+data/vector_index/
+**/data/vector_index/
+data/uploads/
+**/data/uploads/
+artifacts/
+**/artifacts/
 
 # ------------------------------------------
 # 4. Datasets & Raw / Processed EEG Recordings
