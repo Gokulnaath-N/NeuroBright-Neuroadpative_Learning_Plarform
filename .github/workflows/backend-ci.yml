@@ -1,0 +1,77 @@
+name: Backend CI
+
+on:
+  pull_request:
+    branches:
+      - core
+  push:
+    branches:
+      - dragon
+      - darshan
+
+jobs:
+  backend-ci:
+    name: Validate Express Backend (Node.js)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/Backend
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/Backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests and syntax checks
+        run: |
+          node --check server.js
+          node --check models/User.js
+          node --check routes/auth.js
+          node --check routes/userRoutes.js
+          node --check middleware/authMiddleware.js
+
+      - name: Validate application modules
+        run: |
+          node -e "import('./models/User.js').then(() => console.log('User model OK'))"
+          node -e "import('./routes/auth.js').then(() => console.log('Auth routes OK'))"
+          node -e "import('./routes/userRoutes.js').then(() => console.log('User routes OK'))"
+
+  ml-service-ci:
+    name: Validate ML Service (Python)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml_service
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: ml_service/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests and syntax checks
+        run: |
+          python -m py_compile app.py api/main.py api/schemas.py api/websocket_manager.py
+
+      - name: Validate application
+        run: |
+          python -c "from api.main import app; print('FastAPI app loaded:', app.title)"

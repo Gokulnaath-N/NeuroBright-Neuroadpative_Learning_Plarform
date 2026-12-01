@@ -1,0 +1,34 @@
+name: Docker Build CI
+
+on:
+  pull_request:
+    branches:
+      - core
+  push:
+    branches:
+      - dragon
+      - darshan
+
+jobs:
+  docker-build:
+    name: Validate Compose & Build Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create placeholder .env for Compose validation
+        run: cp .env.example .env
+
+      - name: Validate Docker Compose
+        run: docker compose config --quiet
+
+      - name: Build frontend image
+        run: docker compose build frontend
+
+      - name: Build backend image
+        run: docker compose build backend
+
+      - name: Build ML service image
+        run: docker compose build ml_service
